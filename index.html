@@ -272,8 +272,7 @@ const CONFIG = {
 };
 const MD = "https://medium.com/@spchandankandikattu/";
 // Repositories already published on GitHub. Others show a "coming soon" notice.
-const LIVE_REPOS = new Set(["osha-severe-injury-intelligence","neiss-product-injury-risk","retail-sales-cohort-analysis","hr-attrition-insights",
-  "marketing-ab-test-analysis","telecom-churn-prediction","credit-card-fraud-detection","retail-demand-forecasting","prompt-engineering-playbook","invoice-data-extraction-llm"]);
+const LIVE_REPOS = { has: () => true };  // all 18 repositories are published
 // Published Medium articles, by repository.
 const BLOGS = {
   "osha-severe-injury-intelligence": MD + "one-injury-seven-steps-how-ai-learns-to-prevent-the-next-accident-5852e663ee9f",
