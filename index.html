@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chandan Kandikattu - Data Analyst</title>
+<meta name="claude:search" content="An interactive 3D portfolio website for a data analyst: a draggable 3D carousel of 18 project cards with images, a project detail popup with charts, featured projects, a filterable project grid with tilting cards, blogs, skills, experience and contact. Deep navy page with sky blue and pink accents. Also called a resume site, personal website or developer portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1c1030;--bg2:#221539;--card:#2a1a45;--line:#3e2b60;--ink:#f7f2e8;--mute:#cbc0dc;--sky:#e6cf8f;--pink:#d6b46a;--plum:#1c1030}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Jost",system-ui,sans-serif;letter-spacing:.005em;overflow-x:clip}
+a{color:var(--sky)}a:focus-visible,button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+h1,h2,h3{line-height:1.12;margin:0;font-family:"Lora",Georgia,serif;font-weight:500}
+h2{font-size:clamp(30px,4.5vw,46px);font-weight:500;margin-bottom:10px}
+h2::after{content:"";display:block;width:56px;height:2px;background:var(--pink);margin-top:14px}
+.contact h2::after{margin-inline:auto}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(56px,8vw,96px) 0}
+.lead{color:var(--mute);max-width:66ch;margin:0 0 32px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font:inherit;font-weight:600;text-decoration:none;border:1.5px solid var(--sky);color:var(--sky);background:transparent;cursor:pointer}
+.btn.main{background:var(--pink);border-color:var(--pink);color:var(--plum)}
+.chip{font-size:13px;padding:4px 10px;border-radius:999px;background:rgba(214,180,106,.12);color:var(--sky)}
+.stack{display:flex;flex-wrap:wrap;gap:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:rgba(28,16,48,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+nav .me{font-family:"Lora",serif;font-size:19px;font-weight:600;text-decoration:none;color:var(--ink);margin-right:auto;white-space:nowrap}
+nav .links{display:flex;gap:18px}
+nav .links a{color:var(--mute);text-decoration:none;font-weight:500;white-space:nowrap}
+nav .links a:hover{color:var(--sky)}
+@media(max-width:760px){nav .links{display:none}}
+</style>
+<nav><div class="wrap">
+  <a class="me" href="#top">Chandan Kandikattu</a>
+  <div class="links"><a href="#explore">3D explorer</a><a href="#work">Featured</a><a href="#all">All work</a><a href="#writing">Writing</a><a href="#about">About</a></div>
+  <a class="btn main" href="#contact">Hire me</a>
+</div></nav>
+
+<style>
+.hero{position:relative;background:radial-gradient(ellipse at 75% 0%,#3a2360 0%,var(--bg) 62%)}
+.hero .intro{padding-top:clamp(40px,6vw,72px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(40px,6.2vw,74px);font-weight:500;letter-spacing:-.01em}
+.hero h1 b{font-weight:500;font-style:italic;color:var(--pink)}
+.hero p{color:var(--mute);font-size:18px;max-width:46ch;margin:0 0 22px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:26px;margin-top:6px;color:var(--mute);font-size:15px}
+.facts strong{display:block;color:var(--sky);font-family:"Lora",serif;font-size:30px;font-weight:500;line-height:1.1}
+#explore{position:relative;padding:0}
+.stage{position:relative;height:clamp(420px,66vh,660px);margin-top:12px;cursor:grab;touch-action:pan-y}
+.stage:active{cursor:grabbing}
+.stage canvas{display:block;width:100%;height:100%}
+.hud{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;align-items:center;gap:14px;pointer-events:none;padding:0 16px}
+.hud .now{pointer-events:auto;background:rgba(28,16,48,.85);border:1px solid var(--line);border-radius:14px;padding:10px 18px;text-align:center;min-width:0;max-width:520px;cursor:pointer}
+.hud .now b{display:block;font-size:17px;font-weight:600;line-height:1.3}
+.hud .now span{color:var(--pink);font-size:13px;font-weight:600}
+.hud button{pointer-events:auto;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--sky);background:rgba(28,16,48,.85);color:var(--sky);font-size:22px;cursor:pointer;flex:none}
+.hint{position:absolute;top:14px;left:50%;transform:translateX(-50%);color:var(--mute);font-size:14px;background:rgba(28,16,48,.75);padding:6px 14px;border-radius:999px;pointer-events:none;white-space:nowrap}
+.flat{display:none;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;padding:24px 0}
+.stage.noweb{height:auto;cursor:default}.stage.noweb canvas,.stage.noweb .hud,.stage.noweb .hint{display:none}.stage.noweb .flat{display:grid}
+.flat button{all:unset;cursor:pointer;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+@media(max-width:820px){.hero .intro{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero" id="top">
+  <div class="wrap intro">
+    <div>
+      <h1>I turn messy data into <b>decisions</b>.</h1>
+    </div>
+    <div>
+      <p>Data analyst in Hyderabad. I build end-to-end projects on real public data, from SQL and Python to Power BI, machine learning and GenAI, and I test what I build.</p>
+      <div class="ctas">
+        <a class="btn main" data-link="github" href="#">GitHub</a>
+        <a class="btn" data-link="linkedin" href="#">LinkedIn</a>
+        <a class="btn" data-link="medium" href="#">Blogs</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap" style="padding-top:28px"><div class="facts">
+    <div><strong>18</strong>projects on GitHub</div>
+    <div><strong>783,191</strong>complaints analysed</div>
+    <div><strong>5</strong>roles covered</div>
+    <div><strong>Top 7</strong>Imarticus nationwide hackathon</div>
+  </div></div>
+  <div id="explore">
+    <div class="stage" id="stage" aria-label="3D carousel of my projects. Drag to rotate, click a card to open it.">
+      <div class="load" id="load">Loading 3D projects…</div>
+      <div class="hint" id="hint">Drag to spin · click a project</div>
+      <div class="hud">
+        <button type="button" id="prev" aria-label="Previous project">‹</button>
+        <div class="now" id="now" role="button" tabindex="0"><span id="nowTrack"></span><b id="nowTitle"></b></div>
+        <button type="button" id="next" aria-label="Next project">›</button>
+      </div>
+      <div class="wrap"><div class="flat" id="flat"></div></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.feat{display:grid;gap:26px}
+.fp{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,2.5vw,28px);background:var(--card);border-radius:20px;padding:clamp(14px,2vw,22px);border:1px solid var(--line)}
+.fp .txt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:0 clamp(4px,1vw,10px) clamp(6px,1vw,10px)}
+.pic img{width:100%}
+.pic{perspective:900px}
+.pic img{border-radius:14px;transition:transform .25s ease;box-shadow:0 24px 60px rgba(0,0,0,.4);cursor:pointer}
+.fp .tag{color:var(--pink);font-size:14px;font-weight:600}
+.fp h3{font-size:clamp(22px,2.6vw,30px);font-weight:600;margin:6px 0 10px}
+.fp p{color:var(--mute);margin:0 0 12px}
+.fp ul{margin:0 0 16px;padding-left:20px;color:var(--mute)}
+@media(min-width:821px){.fp .txt > div:last-child{padding-top:34px}}
+.fp .metric{display:block;margin:6px 0 18px;border-left:2px solid var(--pink);padding:2px 0 2px 16px}
+.fp .metric strong{display:block;font-family:"Lora",serif;font-size:38px;font-weight:500;line-height:1.1;color:var(--sky)}
+.fp .metric span{display:block;color:var(--mute);font-size:15px;margin-top:4px}
+.fp .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+@media(max-width:820px){.fp .txt{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="work"><div class="wrap">
+  <h2>Featured projects</h2>
+  <p class="lead">Three end-to-end projects on US government safety data. Each starts from raw public files and ends in something a team could use.</p>
+  <div class="feat" id="feat"></div>
+</div></section>
+
+<style>
+#all{background:var(--bg2)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--mute);font:inherit;font-weight:500;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px;perspective:1200px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease;transform-style:preserve-3d}
+.pc:hover{box-shadow:0 26px 60px rgba(0,0,0,.45)}
+.pc img{aspect-ratio:2/1;object-fit:cover;cursor:pointer}
+.pc .b{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.pc .t{font-size:13px;color:var(--pink);font-weight:600}
+.pc h3{font-size:19px;font-weight:600;margin:4px 0 8px;line-height:1.25}
+.pc p{color:var(--mute);font-size:15px;margin:0 0 12px;flex:1}
+.pc .lk{display:flex;gap:16px;font-weight:600;font-size:15px;margin-top:12px}
+.pc .lk button{all:unset;color:var(--sky);cursor:pointer;text-decoration:underline}
+</style>
+<section id="all"><div class="wrap">
+  <h2>All work</h2>
+  <p class="lead">Fifteen more projects, three for each kind of role. Every repo has a README, a clear method and, where it makes sense, tests.</p>
+  <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.posts{display:grid;gap:2px;border-radius:14px;overflow:hidden}
+.post{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);padding:18px 22px;text-decoration:none;color:var(--ink)}
+.post:hover{background:#34214f}
+.post strong{font-weight:600;font-size:17px}
+.post span{display:block;color:var(--mute);font-size:14px}
+.post em{font-style:normal;color:var(--sky);font-weight:600;white-space:nowrap}
+@media(max-width:600px){.post{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="writing"><div class="wrap">
+  <h2>Writing</h2>
+  <p class="lead">I write up every project on Medium in plain language, including what went wrong.</p>
+  <div class="posts" id="posts"></div>
+</div></section>
+
+<style>
+#about{background:var(--bg2)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,60px)}
+.about p{color:var(--mute)}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 26px 22px}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--sky)}
+.tl li.now::before{background:var(--pink)}
+.tl b{display:block;font-size:17px}
+.tl span{color:var(--mute);font-size:15px}
+.skills{display:grid;gap:14px;margin-top:8px}
+.skills b{display:block;font-size:14px;color:var(--sky);margin-bottom:6px;font-weight:600}
+.wins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:40px}
+.wins div{border-top:1px solid var(--pink);padding-top:14px}
+.wins strong{display:block;font-family:"Lora",serif;font-size:21px;font-weight:500;color:var(--sky)}
+.wins span{color:var(--mute);font-size:15px}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="about"><div class="wrap">
+  <div class="about">
+    <div>
+      <h2>About me</h2>
+      <p>Before data, I worked in audit and billing, reconciling invoices and checking GST. That job taught me that numbers have to add up, and it's why I put checks and tests into everything I build.</p>
+      <p>Now I'm doing the Postgraduate Program in Data Science and Analytics with GenAI at Imarticus Learning, and I'm looking for Data Analyst roles in Hyderabad, Bengaluru or remote.</p>
+      <div class="skills" id="skills"></div>
+    </div>
+    <div>
+      <h3 style="font-size:22px;font-weight:600;margin-bottom:20px">Experience and education</h3>
+      <ul class="tl">
+        <li class="now"><b>PG Program, Data Science and Analytics with GenAI</b><span>Imarticus Learning, Hyderabad - current</span></li>
+        <li><b>Junior Executive, Audit and Billing</b><span>Twills - invoice reconciliation, GST checks, billing reports</span></li>
+        <li><b>B.Tech, Computer Science and Engineering</b><span>Lovely Professional University - 2023</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wins">
+    <div><strong>Top 7, Imarticus Hackathon</strong><span>nationwide hackathon conducted by Imarticus Learning</span></div>
+    <div><strong>Blogathon</strong><span>"One Injury, Seven Steps", a story-mode blog on AI for workplace safety</span></div>
+    <div><strong>DS Project Competition</strong><span>Imarticus, Dec 2026: NEISS product injury project</span></div>
+  </div>
+</div></section>
+
+<style>
+.contact{text-align:center;padding:clamp(64px,9vw,110px) 0}
+.contact h2{font-size:clamp(34px,5vw,56px)}
+.contact p{color:var(--mute);margin:10px auto 28px;max-width:52ch}
+.contact .ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.contact .mail{margin-top:22px;color:var(--mute);font-size:15px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:22px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+</style>
+<section class="contact" id="contact"><div class="wrap">
+  <h2>Let's talk</h2>
+  <p>If your team works with data that needs cleaning, explaining or automating, I'd like to hear about it.</p>
+  <div class="ctas">
+    <a class="btn main" data-link="email" href="#">Email me</a>
+    <a class="btn" data-link="linkedin" href="#">LinkedIn</a>
+    <a class="btn" data-link="github" href="#">GitHub</a>
+    <a class="btn" data-link="medium" href="#">Medium</a>
+  </div>
+  <div class="mail" id="mailText"></div>
+</div></section>
+<style>
+#note{border:1px solid var(--line);border-radius:14px;background:#22153a;color:var(--ivory,#f5efe3);max-width:420px;width:calc(100% - 40px);padding:28px 26px 22px;text-align:center}
+#note::backdrop{background:rgba(10,5,20,.6)}
+#note h4{font-family:Lora,serif;font-size:21px;margin:0 0 10px;color:#d6b46a}
+#note p{margin:0 0 20px;color:var(--mute);line-height:1.55}
+.contact .mail a{color:inherit}
+</style>
+<dialog id="note" aria-labelledby="noteT"><h4 id="noteT">Coming soon</h4>
+<p>The author has not published this link yet. It will be available here shortly. Thank you for your patience.</p>
+<button class="btn main" id="noteOk" type="button">Close</button></dialog>
+<footer><div class="wrap"><span>S P Chandan Kandikattu - Hyderabad, India</span><span>spchandankandikattu@gmail.com · +91 93468 66188</span></div></footer>
+
+<style>
+dialog{width:min(860px,94vw);max-height:90vh;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);padding:0;overflow:auto}
+dialog::backdrop{background:rgba(12,6,22,.78);backdrop-filter:blur(4px)}
+.md .gal{position:relative;margin:14px 14px 0;border-radius:12px;overflow:hidden;background:#140a24;aspect-ratio:2/1}
+.md .gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .25s ease}
+.md .gal img.on{opacity:1}
+.md .gal img.chart{background:#fff;padding:10px}
+.md .gnav{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 14px 0;color:var(--mute);font-size:14px}
+.md .gnav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--pink);background:transparent;color:var(--sky);font-size:20px;cursor:pointer}
+.md .bd{padding:18px 24px 24px}
+.md .t{color:var(--pink);font-weight:600;font-size:14px}
+.md h3{font-size:clamp(22px,3vw,30px);font-weight:600;margin:6px 0 10px}
+.md p{color:var(--mute);margin:0 0 12px}
+.md ul{color:var(--mute);padding-left:20px;margin:0 0 14px}
+.md .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.md .x{position:sticky;top:10px;float:right;margin:10px 10px 0 0;width:44px;height:44px;border-radius:50%;border:0;background:rgba(28,16,48,.88);color:#fff;font-size:22px;cursor:pointer;z-index:2}
+
+</style>
+<dialog id="dlg" class="md" aria-labelledby="mdTitle"><button class="x" type="button" id="mdClose" aria-label="Close">×</button><div id="mdBody"></div></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const CONFIG = {
+  github: "https://github.com/spchandankandikattu",
+  linkedin: "https://www.linkedin.com/in/chandan-kandikattu/",
+  medium: "https://medium.com/@spchandankandikattu",
+  email: "spchandankandikattu@gmail.com",
+  phone: "+91 93468 66188"
+};
+const MD = "https://medium.com/@spchandankandikattu/";
+// Repositories already published on GitHub. Others show a "coming soon" notice.
+const LIVE_REPOS = new Set(["osha-severe-injury-intelligence","neiss-product-injury-risk","retail-sales-cohort-analysis","hr-attrition-insights",
+  "marketing-ab-test-analysis","telecom-churn-prediction","credit-card-fraud-detection","retail-demand-forecasting","prompt-engineering-playbook","invoice-data-extraction-llm"]);
+// Published Medium articles, by repository.
+const BLOGS = {
+  "osha-severe-injury-intelligence": MD + "one-injury-seven-steps-how-ai-learns-to-prevent-the-next-accident-5852e663ee9f",
+  "neiss-product-injury-risk": MD + "beds-stairs-and-floors-what-really-sends-people-to-the-emergency-room-d0e6ee064073",
+  "retail-sales-cohort-analysis": MD + "do-customers-come-back-cohorts-rfm-and-market-baskets-on-a-real-online-store-d668c39f9dfa",
+  "hr-attrition-insights": MD + "overtime-pay-and-attrition-testing-what-actually-matters-f366d0c67f4d",
+  "marketing-ab-test-analysis": MD + "the-new-landing-page-didnt-win-and-that-s-a-result-0d21fa258363",
+  "telecom-churn-prediction": MD + "which-customers-will-leave-picking-a-churn-threshold-with-money-not-accuracy-8e9bdcff906a"
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const repoUrl = r => LIVE_REPOS.has(r) ? `${CONFIG.github}/${r}` : "#pending";
+const blogUrl = r => BLOGS[r] || "#pending";
+const TRACK_COLOR = {"Main project":0xd6b46a,"Data Analyst":0x9d86c4,"Data Science":0x9d86c4,"Prompt Engineering":0x9d86c4,"AI Engineering":0x9d86c4,"Data Engineering":0x9d86c4};
+
+const P = [
+  {r:"vehicle-defect-complaint-intelligence",tr:"Main project",n:"Vehicle Defect & Complaint Intelligence Dashboard",feat:true,
+   d:"NHTSA vehicle complaints and recalls, turned into a Power BI dashboard a safety team could open on Monday morning.",
+   pts:["Split 1.1M raw rows into 783,191 real complaints plus a complaint-parts bridge table","12 MySQL views, with partial years compared like for like","Watchlist of 69 growing problems with no recall since Oct 2024"],
+   s:["Python","MySQL","Power BI","Excel"],big:"+290%",bigT:"Jeep Wrangler engine complaints, no recall yet",x:["vehicle-jeep.jpg","vehicle-pipeline.jpg"]},
+  {r:"osha-severe-injury-intelligence",tr:"Main project",n:"Workplace Severe Injury Intelligence (OSHA)",feat:true,
+   d:"US workplace amputation and hospitalization reports, analysed with SQL, machine learning, deep learning and LLM prompts.",
+   pts:["Amputation risk model comparing 4 algorithms, with leakage removed","Keras text classifier that codes injury narratives","Three Gemini prompt versions scored on the same test set as the trained models"],
+   s:["scikit-learn","TensorFlow","Gemini","SQL","Power BI"],big:"7 steps",bigT:"from accident report to AI insight (blogathon story)",x:[]},
+  {r:"neiss-product-injury-risk",tr:"Main project",n:"Consumer Product Injury Risk (CPSC NEISS)",feat:true,
+   d:"Emergency-room injuries linked to everyday products, with weighted national estimates. My entry for the Imarticus Data Science Project Competition.",
+   pts:["Hospitalization risk model trained with sample weights, checked per age group and sex","Bidirectional GRU on clinical ER notes","LLM extraction scored against official body-part and diagnosis codes"],
+   s:["Python","scikit-learn","Keras","Gemini","Power BI"],big:"~100",bigT:"hospitals in the national sample, scaled up with weights",x:["neiss-pipeline.jpg"]},
+  {r:"retail-sales-cohort-analysis",tr:"Data Analyst",n:"Retail sales, cohorts and RFM",d:"Monthly KPIs, cohort retention, RFM segments and market-basket pairs on two years of online retail data.",s:["Python","SQL","pandas"]},
+  {r:"hr-attrition-insights",tr:"Data Analyst",n:"HR attrition insights",d:"Which attrition drivers are statistically real, what leaving costs, and rules HR can act on.",s:["Statistics","SciPy","SQL"]},
+  {r:"marketing-ab-test-analysis",tr:"Data Analyst",n:"A/B test: new landing page",d:"Sample ratio check, z-test, bootstrap, power analysis and a clear ship / don't ship decision.",s:["statsmodels","Experimentation"]},
+  {r:"telecom-churn-prediction",tr:"Data Science",n:"Telecom churn prediction",d:"ROC-AUC 0.845. The threshold comes from a profit model, and the top 10% of scores hold 28% of churners (2.9x lift).",s:["scikit-learn","Pipelines"],x:["churn-profit.jpg","churn-roc.jpg"]},
+  {r:"credit-card-fraud-detection",tr:"Data Science",n:"Credit card fraud detection",d:"Time-based split, SMOTE vs class weights, alert budgets and a cost-based threshold on 0.17% fraud.",s:["imbalanced-learn","PR-AUC"]},
+  {r:"retail-demand-forecasting",tr:"Data Science",n:"Retail demand forecasting",d:"90-day forecasts for 500 store-item series: baselines first, leak-free lags, rolling validation.",s:["Time series","GBM"]},
+  {r:"prompt-engineering-playbook",tr:"Prompt Engineering",n:"Prompt engineering playbook",d:"7 prompting techniques measured for accuracy, cost and broken answers on one fixed test set.",s:["Gemini","Evaluation"]},
+  {r:"invoice-data-extraction-llm",tr:"Prompt Engineering",n:"GST invoice extraction",d:"LLM extraction with Pydantic validation, GST tax rules and a validate-and-repair loop.",s:["Gemini","Pydantic"]},
+  {r:"review-insights-llm",tr:"Prompt Engineering",n:"Review insights with prompt chaining",d:"Aspect sentiment, aggregation in code, and a manager report checked for made-up numbers.",s:["Gemini","Prompt chaining"]},
+  {r:"rag-document-qa-chatbot",tr:"AI Engineering",n:"RAG document Q&A chatbot",d:"Hybrid keyword + embedding retrieval, page-level citations, refusals and a 16-question evaluation set.",s:["RAG","Streamlit"]},
+  {r:"text-to-sql-assistant",tr:"AI Engineering",n:"Text-to-SQL assistant",d:"SQL safety guard, read-only execution, self-correction and execution-accuracy testing.",s:["LLM","SQLite","sqlparse"]},
+  {r:"resume-job-matcher-api",tr:"AI Engineering",n:"Resume-job matcher API",d:"FastAPI service: skill coverage, text similarity, gaps and LLM feedback, packaged with Docker.",s:["FastAPI","Docker","NLP"]},
+  {r:"etl-pipeline-airflow-postgres",tr:"Data Engineering",n:"Weather ETL with Airflow",d:"Daily ETL for 8 Indian cities with idempotent upserts, late-data handling and quality checks.",s:["Airflow","PostgreSQL","Docker"]},
+  {r:"sales-warehouse-dbt-duckdb",tr:"Data Engineering",n:"Sales warehouse with dbt",d:"Staging, star schema, cohort and KPI marts, with data tests on every build.",s:["dbt","DuckDB","SQL"]},
+  {r:"api-ingestion-data-quality",tr:"Data Engineering",n:"Earthquake ingestion and data quality",d:"Bronze/silver/gold pipeline with revision handling, quality gates and scheduled GitHub Actions.",s:["DuckDB","GitHub Actions"]}
+];
+P.forEach(p => { p.img = `img/${p.r}.jpg`; p.x = p.x || []; });
+
+const POSTS = [
+  ["One Injury, Seven Steps: How AI Learns to Prevent the Next Accident","Blogathon: workplace safety, ML, deep learning and GenAI",BLOGS["osha-severe-injury-intelligence"]],
+  ["783,191 Car Complaints and the Problems Nobody Has Recalled Yet","NHTSA data, SQL and Power BI","#pending"],
+  ["Beds, Stairs and Floors: What Really Sends People to the Emergency Room","NEISS, weighted estimates, ML and LLM extraction",BLOGS["neiss-product-injury-risk"]],
+  ["Which Customers Will Leave? Picking a Churn Threshold With Money, Not Accuracy","Machine learning and business decisions",BLOGS["telecom-churn-prediction"]],
+  ["Overtime, Pay and Attrition: Testing What Actually Matters","HR analytics and statistical testing",BLOGS["hr-attrition-insights"]],
+  ["Do Customers Come Back? Cohorts, RFM and Market Baskets","Customer analytics with SQL and Python",BLOGS["retail-sales-cohort-analysis"]],
+  ["The New Landing Page Didn't Win, and That's a Result","A/B testing done properly",BLOGS["marketing-ab-test-analysis"]],
+  ["Your Prompt Is Not Magic: What Really Happens After You Hit Enter?","How LLMs process a prompt",MD + "your-prompt-is-not-magic-what-really-happens-after-you-hit-enter-cee4400a8fc9"]
+];
+const SKILLS = {"Analysis":["SQL","Python","pandas","Excel","Statistics","A/B testing"],"Visualization":["Power BI","DAX","matplotlib","seaborn","Streamlit"],
+  "ML and AI":["scikit-learn","TensorFlow / Keras","NLP","Gemini API","Prompt engineering","RAG"],"Engineering":["MySQL","PostgreSQL","Airflow","dbt","DuckDB","FastAPI","Docker","Git"]};
+
+const chips = a => `<div class="stack">${a.map(s => `<span class="chip">${esc(s)}</span>`).join("")}</div>`;
+
+// ---------- detail dialog
+const dlg = document.getElementById("dlg"), mdBody = document.getElementById("mdBody");
+function openProject(i) {
+  const p = P[i], imgs = [p.img, ...p.x.map(f => `img/${f}`)];
+  mdBody.innerHTML = `
+    <div class="gal" id="gal">${imgs.map((s, k) => `<img class="${k === 0 ? "on" : "chart"}" src="${esc(s)}" alt="${esc(p.n)} image ${k + 1}">`).join("")}</div>
+    ${imgs.length > 1 ? `<div class="gnav"><button type="button" id="gPrev" aria-label="Previous image">‹</button><span id="gCount">1 / ${imgs.length}</span><button type="button" id="gNext" aria-label="Next image">›</button></div>` : ""}
+    <div class="bd"><div class="t">${esc(p.tr)}</div><h3 id="mdTitle">${esc(p.n)}</h3><p>${esc(p.d)}</p>
+    ${p.pts ? `<ul>${p.pts.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}${chips(p.s)}
+    <div class="row"><a class="btn main" href="${esc(repoUrl(p.r))}">View code on GitHub</a><a class="btn" href="${esc(blogUrl(p.r))}">Read the blog</a></div></div>`;
+  if (imgs.length > 1) {
+    let k = 0;
+    const show = n => {
+      k = (n + imgs.length) % imgs.length;
+      mdBody.querySelectorAll("#gal img").forEach((im, j) => im.classList.toggle("on", j === k));
+      mdBody.querySelector("#gCount").textContent = `${k + 1} / ${imgs.length}`;
+    };
+    mdBody.querySelector("#gPrev").addEventListener("click", () => show(k - 1));
+    mdBody.querySelector("#gNext").addEventListener("click", () => show(k + 1));
+  }
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+}
+document.getElementById("mdClose").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+// ---------- featured
+document.getElementById("feat").innerHTML = P.filter(p => p.feat).map(p => `
+  <article class="fp">
+    <div class="pic"><img class="tilt" data-i="${P.indexOf(p)}" src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy"></div>
+    <div class="txt">
+      <div><div class="tag">${esc(p.tr)}</div><h3>${esc(p.n)}</h3>
+        <div class="metric"><strong>${esc(p.big)}</strong><span>${esc(p.bigT)}</span></div>
+        <p>${esc(p.d)}</p></div>
+      <div><ul>${p.pts.map(t => `<li>${esc(t)}</li>`).join("")}</ul>${chips(p.s)}
+        <div class="row"><button class="btn main" type="button" data-i="${P.indexOf(p)}">Open project</button><a class="btn" href="${esc(repoUrl(p.r))}">Code</a></div></div>
+    </div>
+  </article>`).join("");
+
+// ---------- grid + filters
+const tracks = ["All", ...new Set(P.filter(p => !p.feat).map(p => p.tr))];
+const filters = document.getElementById("filters"), grid = document.getElementById("grid");
+filters.innerHTML = tracks.map((t, i) => `<button type="button" id="f-${i}" aria-pressed="${i === 0}">${esc(t)}</button>`).join("");
+function renderGrid(t) {
+  grid.innerHTML = P.map((p, i) => [p, i]).filter(([p]) => !p.feat && (t === "All" || p.tr === t)).map(([p, i]) => `
+    <article class="pc tilt">
+      <img src="${esc(p.img)}" alt="${esc(p.n)}" data-i="${i}" loading="lazy">
+      <div class="b"><div class="t">${esc(p.tr)}</div><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p>${chips(p.s)}
+      <div class="lk"><button type="button" data-i="${i}">Details</button><a href="${esc(repoUrl(p.r))}">Code</a><a href="${esc(blogUrl(p.r))}">Blog</a></div></div>
+    </article>`).join("");
+}
+filters.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  filters.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  renderGrid(b.textContent);
+});
+renderGrid("All");
+document.body.addEventListener("click", e => {
+  const el = e.target.closest("[data-i]");
+  if (el && !el.closest("#stage")) openProject(+el.dataset.i);
+});
+
+// tilt on hover (pointer devices only)
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!reduced && matchMedia("(hover: hover)").matches) {
+  document.addEventListener("pointermove", e => {
+    const t = e.target.closest(".tilt"); if (!t) return;
+    const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    t.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateZ(6px)`;
+  });
+  document.addEventListener("pointerout", e => { const t = e.target.closest(".tilt"); if (t && !t.contains(e.relatedTarget)) t.style.transform = ""; });
+}
+
+// ---------- posts, skills, links
+document.getElementById("posts").innerHTML = POSTS.map(p => `
+  <a class="post" href="${esc(p[2])}"><div><strong>${esc(p[0])}</strong><span>${esc(p[1])}</span></div><em>Read on Medium</em></a>`).join("");
+document.getElementById("skills").innerHTML = Object.entries(SKILLS).map(([k, v]) => `<div><b>${esc(k)}</b>${chips(v)}</div>`).join("");
+document.querySelectorAll("[data-link]").forEach(a => { const k = a.dataset.link; a.href = k === "email" ? `mailto:${CONFIG.email}` : CONFIG[k]; });
+document.getElementById("mailText").innerHTML = `<a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a> &nbsp;·&nbsp; <a href="tel:${esc(CONFIG.phone.replace(/ /g, ""))}">${esc(CONFIG.phone)}</a>`;
+
+// ---------- notice for links that are not published yet
+const note = document.getElementById("note");
+document.addEventListener("click", e => {
+  const ext = e.target.closest('a[href^="http"]');
+  if (ext) { ext.target = "_blank"; ext.rel = "noopener"; }
+  const a = e.target.closest('a[href="#pending"]'); if (!a) return;
+  e.preventDefault();
+  if (note.showModal) note.showModal(); else note.setAttribute("open", "");
+});
+document.getElementById("noteOk").addEventListener("click", () => note.close());
+note.addEventListener("click", e => { if (e.target === note) note.close(); });
+
+// ---------- 3D carousel
+const stage = document.getElementById("stage"), load = document.getElementById("load");
+const nowTrack = document.getElementById("nowTrack"), nowTitle = document.getElementById("nowTitle");
+document.getElementById("flat").innerHTML = P.map((p, i) => `<button type="button" data-i="${i}"><img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy"></button>`).join("");
+
+function flatFallback() {
+  stage.classList.add("noweb"); load.remove();
+  stage.querySelector(".flat").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) openProject(+b.dataset.i); });
+}
+
+let gl = null;
+try { const c = document.createElement("canvas"); gl = c.getContext("webgl") || c.getContext("experimental-webgl"); } catch (e) { gl = null; }
+if (!window.THREE || !gl) { flatFallback(); } else { init3D(); }
+
+function init3D() {
+  const T = THREE, N = P.length;
+  const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  renderer.outputEncoding = T.sRGBEncoding;
+  stage.prepend(renderer.domElement);
+  const scene = new T.Scene();
+  scene.fog = new T.Fog(0x1c1030, 9, 22);
+  const camera = new T.PerspectiveCamera(38, 1, 0.1, 100);
+  const ring = new T.Group(); scene.add(ring);
+  const W = 2.6, H = 1.3, R = (N * (W + 1.15)) / (2 * Math.PI);
+  const loader = new T.TextureLoader();
+  const cards = [];
+  let loaded = 0;
+
+  P.forEach((p, i) => {
+    const a = (i / N) * Math.PI * 2;
+    const g = new T.Group();
+    g.position.set(Math.sin(a) * R, 0, Math.cos(a) * R);
+    g.rotation.y = a;
+    const tex = loader.load(p.img, () => { loaded++; if (loaded === N && load.parentNode) load.remove(); });
+    tex.encoding = T.sRGBEncoding; tex.anisotropy = 4;
+    const geo = new T.PlaneGeometry(W, H);
+    const front = new T.Mesh(geo, new T.MeshBasicMaterial({ map: tex, side: T.FrontSide, transparent: true }));
+    front.userData.i = i;
+    const back = new T.Mesh(geo, new T.MeshBasicMaterial({ color: 0x2a1a45, side: T.BackSide, transparent: true }));
+    const edge = new T.LineSegments(new T.EdgesGeometry(new T.PlaneGeometry(W + .08, H + .08)),
+      new T.LineBasicMaterial({ color: TRACK_COLOR[p.tr], transparent: true, opacity: .9 }));
+    edge.position.z = -0.01;
+    g.add(back, edge, front);
+    ring.add(g); cards.push({ g, front, back, edge, a });
+  });
+  setTimeout(() => { if (load.parentNode) load.remove(); }, 6000);
+
+  // floor reflection disc + particles
+  const disc = new T.Mesh(new T.RingGeometry(R - 0.3, R + 0.5, 96), new T.MeshBasicMaterial({ color: 0xd6b46a, transparent: true, opacity: .07, side: T.DoubleSide }));
+  disc.rotation.x = -Math.PI / 2; disc.position.y = -H / 2 - 0.45; scene.add(disc);
+  const pts = new Float32Array(1500 * 3);
+  for (let k = 0; k < pts.length; k += 3) {
+    const r = 6 + Math.random() * 14, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
+    pts[k] = r * Math.sin(ph) * Math.cos(th); pts[k + 1] = r * Math.cos(ph) * .6; pts[k + 2] = r * Math.sin(ph) * Math.sin(th);
+  }
+  const pg = new T.BufferGeometry(); pg.setAttribute("position", new T.BufferAttribute(pts, 3));
+  const stars = new T.Points(pg, new T.PointsMaterial({ color: 0xe6cf8f, size: .04, transparent: true, opacity: .55 }));
+  scene.add(stars);
+
+  // camera framing: front card sits near the viewer
+  function frame() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / h;
+    const narrow = w < 640;
+    camera.fov = narrow ? 50 : 34;
+    camera.position.set(0, narrow ? .55 : .75, R + (narrow ? 4.4 : 5.4));
+    camera.lookAt(0, narrow ? -.05 : -.1, R * .6);
+    camera.updateProjectionMatrix();
+  }
+  const ro = new ResizeObserver(frame); ro.observe(stage); frame();
+
+  // rotation state
+  const step = (Math.PI * 2) / N;
+  let rot = 0, target = 0, vel = 0, dragging = false, lastX = 0, moved = 0, idle = 0, hover = -1, front = -1;
+  const ray = new T.Raycaster(), mouse = new T.Vector2(), par = { x: 0, y: 0 };
+
+  function facing() { let i = Math.round(-rot / step) % N; if (i < 0) i += N; return i; }
+  function snapTo(i) { const cur = facing(); let d = i - cur; if (d > N / 2) d -= N; if (d < -N / 2) d += N; target = rot - d * step; vel = 0; idle = 0; }
+  document.getElementById("prev").addEventListener("click", () => snapTo((facing() - 1 + N) % N));
+  document.getElementById("next").addEventListener("click", () => snapTo((facing() + 1) % N));
+  const nowEl = document.getElementById("now");
+  nowEl.addEventListener("click", () => openProject(facing()));
+  nowEl.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProject(facing()); } });
+  stage.tabIndex = 0;
+  stage.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") { snapTo((facing() - 1 + N) % N); e.preventDefault(); }
+    if (e.key === "ArrowRight") { snapTo((facing() + 1) % N); e.preventDefault(); }
+    if (e.key === "Enter") openProject(facing());
+  });
+
+  function pick(e) {
+    const r = renderer.domElement.getBoundingClientRect();
+    mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(mouse, camera);
+    const hit = ray.intersectObjects(cards.map(c => c.front))[0];
+    return hit ? hit.object.userData.i : -1;
+  }
+  const cv = renderer.domElement;
+  cv.addEventListener("pointerdown", e => { dragging = true; lastX = e.clientX; moved = 0; vel = 0; cv.setPointerCapture(e.pointerId); document.getElementById("hint").style.opacity = 0; });
+  cv.addEventListener("pointermove", e => {
+    const r = cv.getBoundingClientRect();
+    par.x = ((e.clientX - r.left) / r.width - .5); par.y = ((e.clientY - r.top) / r.height - .5);
+    if (dragging) { const dx = e.clientX - lastX; lastX = e.clientX; moved += Math.abs(dx); target += dx * 0.006; vel = dx * 0.006; idle = 0; }
+    else { hover = pick(e); cv.style.cursor = hover >= 0 ? "pointer" : "grab"; }
+  });
+  cv.addEventListener("pointerup", e => {
+    dragging = false;
+    if (moved < 6) { const i = pick(e); if (i >= 0) { if (i === facing()) openProject(i); else snapTo(i); } }
+    else { target += vel * 12; const i = Math.round(-target / step); target = -i * step; }
+  });
+  cv.addEventListener("pointerleave", () => { hover = -1; par.x = par.y = 0; });
+
+  let visible = true;
+  new IntersectionObserver(en => { visible = en[0].isIntersecting; }).observe(stage);
+
+  function tick() {
+    requestAnimationFrame(tick);
+    if (!visible) return;
+    if (!dragging && !reduced) { idle++; if (idle > 240) target -= 0.0025; }
+    rot += (target - rot) * 0.08;
+    ring.rotation.y = rot;
+    ring.rotation.x = 0.02 + par.y * 0.06;
+    ring.position.x = -par.x * 0.4;
+    stars.rotation.y += reduced ? 0 : 0.0006;
+    const f = facing();
+    cards.forEach((c, i) => {
+      const s = i === hover ? 1.08 : (i === f ? 1.04 : 1);
+      c.g.scale.x += (s - c.g.scale.x) * .15; c.g.scale.y = c.g.scale.x;
+      c.g.position.y += ((i === f ? .12 : 0) - c.g.position.y) * .1;
+      // only the front half of the ring is shown, fading towards the sides, so cards never stack on each other
+      let d = Math.atan2(Math.sin(c.a + rot), Math.cos(c.a + rot));
+      const o = Math.max(0, Math.min(1, (1.25 - Math.abs(d)) / 0.45));
+      c.front.material.opacity = o; c.back.material.opacity = o; c.edge.material.opacity = o * .9;
+      c.g.visible = o > 0.01;
+    });
+    if (f !== front) { front = f; nowTrack.textContent = P[f].tr; nowTitle.textContent = P[f].n; }
+    renderer.render(scene, camera);
+  }
+  tick();
+}
+}
+</script>
+</body>
+</html>
