@@ -33,7 +33,7 @@ section{padding:clamp(56px,8vw,96px) 0}
 <style>
 nav{position:sticky;top:0;z-index:20;background:rgba(28,16,48,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
-nav .me{font-family:"Lora",serif;font-size:19px;font-weight:600;text-decoration:none;color:var(--ink);margin-right:auto;white-space:nowrap}
+nav .me{font-family:"Lora",serif;font-size:23px;font-weight:600;text-decoration:none;color:var(--ink);margin-right:auto;white-space:nowrap}
 nav .links{display:flex;gap:18px}
 nav .links a{color:var(--mute);text-decoration:none;font-weight:500;white-space:nowrap}
 nav .links a:hover{color:var(--sky)}
@@ -49,6 +49,14 @@ nav .links a:hover{color:var(--sky)}
 .hero{position:relative;background:radial-gradient(ellipse at 75% 0%,#3a2360 0%,var(--bg) 62%)}
 .hero .intro{padding-top:clamp(40px,6vw,72px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
 .hero h1{font-size:clamp(40px,6.2vw,74px);font-weight:500;letter-spacing:-.01em}
+.who{display:flex;align-items:center;gap:20px;margin-bottom:22px}
+.who img{width:clamp(88px,11vw,128px);height:clamp(88px,11vw,128px);border-radius:50%;object-fit:cover;border:3px solid var(--sky);flex:none}
+.who .nm{font-family:"Lora",serif;font-size:clamp(30px,4.4vw,52px);font-weight:600;line-height:1.05;color:var(--ink);margin:0}
+.open{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px}
+.open span{color:var(--mute);font-size:14px;margin-right:4px}
+.open button{font:inherit;font-size:14px;font-weight:600;padding:6px 14px;border-radius:999px;border:1px solid var(--sky);background:rgba(214,180,106,.1);color:var(--sky);cursor:pointer}
+.open button:hover{background:var(--sky);color:#1c1030}
+.who .rl{color:var(--pink);font-weight:600;font-size:clamp(15px,1.6vw,19px);margin-top:6px}
 .hero h1 b{font-weight:500;font-style:italic;color:var(--pink)}
 .hero p{color:var(--mute);font-size:18px;max-width:46ch;margin:0 0 22px}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
@@ -73,7 +81,19 @@ nav .links a:hover{color:var(--sky)}
 <header class="hero" id="top">
   <div class="wrap intro">
     <div>
+      <div class="who">
+        <img src="img/chandan-formal.jpg" alt="S P Chandan Kandikattu" width="128" height="128">
+        <div><p class="nm">S P Chandan Kandikattu</p><div class="rl">Data Analyst · Python · SQL · Power BI · GenAI</div></div>
+      </div>
       <h1>I turn messy data into <b>decisions</b>.</h1>
+      <div class="open"><span>Open to roles</span>
+        <button type="button" data-role="Data Analyst">Data Analyst</button>
+        <button type="button" data-role="Data Science">Data Scientist</button>
+        <button type="button" data-role="Data Engineering">Data Engineer</button>
+        <button type="button" data-role="AI Engineering">AI Engineer</button>
+        <button type="button" data-role="Data Science">ML Engineer</button>
+        <button type="button" data-role="Prompt Engineering">GenAI / Prompt Engineer</button>
+      </div>
     </div>
     <div>
       <p>Data analyst in Hyderabad. I build end-to-end projects on real public data, from SQL and Python to Power BI, machine learning and GenAI, and I test what I build.</p>
@@ -87,7 +107,7 @@ nav .links a:hover{color:var(--sky)}
   <div class="wrap" style="padding-top:28px"><div class="facts">
     <div><strong>18</strong>projects on GitHub</div>
     <div><strong>783,191</strong>complaints analysed</div>
-    <div><strong>5</strong>roles covered</div>
+    <div><strong>5</strong>role tracks: analyst, scientist, data &amp; AI engineer</div>
     <div><strong>Top 7</strong>Imarticus nationwide hackathon</div>
   </div></div>
   <div id="explore">
@@ -389,6 +409,11 @@ filters.addEventListener("click", e => {
   renderGrid(b.textContent);
 });
 renderGrid("All");
+document.querySelectorAll(".open button").forEach(b => b.addEventListener("click", () => {
+  const btn = [...filters.querySelectorAll("button")].find(x => x.textContent === b.dataset.role);
+  if (btn) btn.click();
+  document.getElementById("all").scrollIntoView({behavior: "smooth"});
+}));
 document.body.addEventListener("click", e => {
   const el = e.target.closest("[data-i]");
   if (el && !el.closest("#stage")) openProject(+el.dataset.i);
