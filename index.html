@@ -327,7 +327,12 @@ const BLOGS = {
   "retail-sales-cohort-analysis": MD + "do-customers-come-back-cohorts-rfm-and-market-baskets-on-a-real-online-store-d668c39f9dfa",
   "hr-attrition-insights": MD + "overtime-pay-and-attrition-testing-what-actually-matters-f366d0c67f4d",
   "marketing-ab-test-analysis": MD + "the-new-landing-page-didnt-win-and-that-s-a-result-0d21fa258363",
-  "telecom-churn-prediction": MD + "which-customers-will-leave-picking-a-churn-threshold-with-money-not-accuracy-8e9bdcff906a"
+  "telecom-churn-prediction": MD + "which-customers-will-leave-picking-a-churn-threshold-with-money-not-accuracy-8e9bdcff906a",
+  "vehicle-defect-complaint-intelligence": MD + "783-191-car-complaints-and-the-problems-nobody-has-recalled-yet-ed36b6132c48",
+  "credit-card-fraud-detection": MD + "why-99-8-accuracy-is-useless-for-fraud-detection-8de0fe23e0cc",
+  "retail-demand-forecasting": MD + "beat-last-year-first-forecasting-500-sales-series-with-one-model-8315b12c8432",
+  "prompt-engineering-playbook": MD + "i-tested-7-prompting-techniques-on-the-same-200-news-articles-81e79c0ac0d2",
+  "invoice-data-extraction-llm": MD + "reading-gst-invoices-with-an-llm-and-checking-its-maths-77e939d9e80e"
 };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const repoUrl = r => LIVE_REPOS.has(r) ? `${CONFIG.github}/${r}` : "#pending";
@@ -367,12 +372,16 @@ P.forEach(p => { p.img = `img/${p.r}.jpg`; p.x = p.x || []; });
 
 const POSTS = [
   ["One Injury, Seven Steps: How AI Learns to Prevent the Next Accident","Blogathon: workplace safety, ML, deep learning and GenAI",BLOGS["osha-severe-injury-intelligence"]],
-  ["783,191 Car Complaints and the Problems Nobody Has Recalled Yet","NHTSA data, SQL and Power BI","#pending"],
+  ["783,191 Car Complaints and the Problems Nobody Has Recalled Yet","Vehicle complaint data, SQL and Power BI",BLOGS["vehicle-defect-complaint-intelligence"]],
   ["Beds, Stairs and Floors: What Really Sends People to the Emergency Room","NEISS, weighted estimates, ML and LLM extraction",BLOGS["neiss-product-injury-risk"]],
   ["Which Customers Will Leave? Picking a Churn Threshold With Money, Not Accuracy","Machine learning and business decisions",BLOGS["telecom-churn-prediction"]],
   ["Overtime, Pay and Attrition: Testing What Actually Matters","HR analytics and statistical testing",BLOGS["hr-attrition-insights"]],
   ["Do Customers Come Back? Cohorts, RFM and Market Baskets","Customer analytics with SQL and Python",BLOGS["retail-sales-cohort-analysis"]],
   ["The New Landing Page Didn't Win, and That's a Result","A/B testing done properly",BLOGS["marketing-ab-test-analysis"]],
+  ["Why 99.8% Accuracy Is Useless for Fraud Detection","Imbalanced data, alert budgets and cost-based thresholds",BLOGS["credit-card-fraud-detection"]],
+  ["Beat Last Year First: Forecasting 500 Sales Series With One Model","Time-series forecasting with honest baselines",BLOGS["retail-demand-forecasting"]],
+  ["I Tested 7 Prompting Techniques on the Same 200 News Articles","Prompt engineering, measured",BLOGS["prompt-engineering-playbook"]],
+  ["Reading GST Invoices With an LLM, and Checking Its Maths","LLM extraction with validation",BLOGS["invoice-data-extraction-llm"]],
   ["Your Prompt Is Not Magic: What Really Happens After You Hit Enter?","How LLMs process a prompt",MD + "your-prompt-is-not-magic-what-really-happens-after-you-hit-enter-cee4400a8fc9"]
 ];
 const SKILLS = {"Analysis":["SQL","Python","pandas","Excel","Statistics","A/B testing"],"Visualization":["Power BI","DAX","matplotlib","seaborn","Streamlit"],
