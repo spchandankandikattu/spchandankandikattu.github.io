@@ -373,7 +373,9 @@ const P = [
   {r:"hr-attrition-insights",tr:"Data Analyst",n:"HR attrition insights",d:"Which attrition drivers are statistically real, what leaving costs, and rules HR can act on.",s:["Statistics","SciPy","SQL"]},
   {r:"marketing-ab-test-analysis",tr:"Data Analyst",n:"A/B test: new landing page",d:"Sample ratio check, z-test, bootstrap, power analysis and a clear ship / don't ship decision.",s:["statsmodels","Experimentation"]},
   {r:"telecom-churn-prediction",tr:"Data Science",n:"Telecom churn prediction",d:"ROC-AUC 0.845. The threshold comes from a profit model, and the top 10% of scores hold 28% of churners (2.9x lift).",s:["scikit-learn","Pipelines"],x:["churn-profit.jpg","churn-roc.jpg"]},
-  {r:"credit-card-fraud-detection",tr:"Data Science",n:"Credit card fraud detection",d:"Time-based split, SMOTE vs class weights, alert budgets and a cost-based threshold on 0.17% fraud.",s:["imbalanced-learn","PR-AUC"]},
+  {r:"credit-card-fraud-detection",tr:"Data Science",n:"Credit card fraud detection",d:"284,807 real card transactions (0.17% fraud), tested on the latest 25%. Random forest PR-AUC 0.811; a cost-based threshold catches 76% of frauds at 83% precision and cuts fraud cost by 74%.",
+   pts:["71 of 93 test frauds caught with only 86 alerts in 70,932 transactions","Class weights matched or beat SMOTE; ROC-AUC looked high for every model, so PR-AUC was used","Fraud cost on the test period: 10,838 EUR with no model, 2,838 EUR with the model"],
+   s:["scikit-learn","imbalanced-learn","PR-AUC"]},
   {r:"retail-demand-forecasting",tr:"Data Science",n:"Retail demand forecasting",d:"90-day forecasts for 500 store-item series: baselines first, leak-free lags, rolling validation.",s:["Time series","GBM"]},
   {r:"prompt-engineering-playbook",tr:"Prompt Engineering",n:"Prompt engineering playbook",d:"7 prompting techniques measured for accuracy, cost and broken answers on one fixed test set.",s:["Gemini","Evaluation"]},
   {r:"invoice-data-extraction-llm",tr:"Prompt Engineering",n:"GST invoice extraction",d:"LLM extraction with Pydantic validation, GST tax rules and a validate-and-repair loop.",s:["Gemini","Pydantic"]},
@@ -381,9 +383,15 @@ const P = [
   {r:"rag-document-qa-chatbot",tr:"AI Engineering",n:"RAG document Q&A chatbot",d:"Hybrid keyword + embedding retrieval, page-level citations, refusals and a 16-question evaluation set.",s:["RAG","Streamlit"]},
   {r:"text-to-sql-assistant",tr:"AI Engineering",n:"Text-to-SQL assistant",d:"SQL safety guard, read-only execution, self-correction and execution-accuracy testing.",s:["LLM","SQLite","sqlparse"]},
   {r:"resume-job-matcher-api",tr:"AI Engineering",n:"Resume-job matcher API",d:"FastAPI service: skill coverage, text similarity, gaps and LLM feedback, packaged with Docker.",s:["FastAPI","Docker","NLP"]},
-  {r:"etl-pipeline-airflow-postgres",tr:"Data Engineering",n:"Weather ETL with Airflow",d:"Daily ETL for 8 Indian cities with idempotent upserts, late-data handling and quality checks.",s:["Airflow","PostgreSQL","Docker"]},
-  {r:"sales-warehouse-dbt-duckdb",tr:"Data Engineering",n:"Sales warehouse with dbt",d:"Staging, star schema, cohort and KPI marts, with data tests on every build.",s:["dbt","DuckDB","SQL"]},
-  {r:"api-ingestion-data-quality",tr:"Data Engineering",n:"Earthquake ingestion and data quality",d:"Bronze/silver/gold pipeline with revision handling, quality gates and scheduled GitHub Actions.",s:["DuckDB","GitHub Actions"]}
+  {r:"etl-pipeline-airflow-postgres",tr:"Data Engineering",n:"Weather ETL with Airflow",d:"Daily ETL for 8 Indian cities from the Open-Meteo API into PostgreSQL. Runs every day on GitHub Actions: 8,592 rows loaded, and re-loading the last 7 days leaves the row count unchanged.",
+   pts:["Idempotent upserts on city and date, a raw zone and a run log","Airflow DAG in Docker; the same code runs daily on GitHub Actions with a real Postgres service","Gaps-and-islands SQL: Delhi's longest heatwave was 38 days in a row (May-June 2024)"],
+   s:["Airflow","PostgreSQL","GitHub Actions"]},
+  {r:"olist-warehouse-dbt",tr:"Data Engineering",n:"E-commerce warehouse with dbt (Olist)",d:"Star-schema warehouse on the real Olist data (99,441 orders) with dbt and DuckDB: 15 models and 45 data tests on every build. Only 3.0% of buyers ever ordered twice.",
+   pts:["Fixes real data problems: 99,441 customer ids are 96,096 people, duplicate reviews, 1M map points","Tests include relationships and a GMV reconciliation; latest build 58 passed, 2 documented warnings","Sellers who often miss shipping deadlines average 3.83 stars vs 4.16"],
+   s:["dbt","DuckDB","SQL"]},
+  {r:"api-ingestion-data-quality",tr:"Data Engineering",n:"Earthquake ingestion and data quality",d:"Incremental pipeline for the live USGS earthquake API that runs every 6 hours on GitHub Actions. First load: 2,309 earthquakes, every critical quality check passed.",
+   pts:["Bronze, silver and gold layers; bad batches are quarantined instead of loaded","Upsert keeps only the newest USGS revision of each event","Each run writes its results to the GitHub Actions run page"],
+   s:["DuckDB","GitHub Actions","pytest"]}
 ];
 P.forEach(p => { p.img = `img/${p.r}.jpg`; p.x = p.x || []; });
 
